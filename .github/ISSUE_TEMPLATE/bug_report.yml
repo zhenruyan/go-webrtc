@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a problem with gowebrtc
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to file a bug report!
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected.
+      placeholder: When I ... I expected ... but got ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: A minimal reproduction (code snippet or commands) is hugely helpful.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version
+      placeholder: "go version go1.26.1 linux/amd64"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / architecture
+      placeholder: "linux/amd64, macOS arm64, windows/amd64 ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gowebrtc version / commit
+      placeholder: "v0.1.0 or commit sha"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

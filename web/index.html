@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gowebrtc — Web SDK Demo</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        max-width: 720px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 { font-size: 1.4rem; }
+      label { display: inline-block; min-width: 90px; }
+      input, button {
+        font-size: 1rem;
+        padding: 0.35rem 0.5rem;
+        margin: 0.2rem 0;
+      }
+      input[type="text"] { width: 220px; }
+      #log {
+        border: 1px solid #8888;
+        border-radius: 6px;
+        height: 260px;
+        overflow-y: auto;
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        white-space: pre-wrap;
+        font-family: ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.85rem;
+      }
+      .row { margin: 0.3rem 0; }
+      .status { font-weight: 600; }
+      .sys { color: #888; }
+      .me { color: #2a7; }
+      .them { color: #47f; }
+    </style>
+  </head>
+  <body>
+    <h1>gowebrtc — Web SDK Demo</h1>
+    <p class="sys">
+      Connect to the signaling server, then dial a peer (Go or browser) by id.
+      Open this page in two tabs, or pair with <code>cmd/p2p</code>.
+    </p>
+
+    <div class="row">
+      <label>My ID</label>
+      <input id="myId" type="text" placeholder="e.g. browser1" />
+      <button id="connectBtn">Connect signaling</button>
+      <span id="sigStatus" class="status">disconnected</span>
+    </div>
+
+    <div class="row">
+      <label>Peer ID</label>
+      <input id="peerId" type="text" placeholder="e.g. alice" />
+      <button id="dialBtn" disabled>Dial</button>
+      <span id="connStatus" class="status"></span>
+    </div>
+
+    <div class="row">
+      <label>Message</label>
+      <input id="msg" type="text" placeholder="type and press Send" disabled />
+      <button id="sendBtn" disabled>Send</button>
+    </div>
+
+    <div id="log"></div>
+
+    <script src="./gowebrtc.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const logEl = $("log");
+      function log(cls, text) {
+        const line = document.createElement("div");
+        line.className = cls;
+        line.textContent = text;
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      let client = null;
+      let activeDc = null;
+      let activePeer = null;
+
+      function wireChannel(remoteId, dc) {
+        dc.onopen = () => {
+          activeDc = dc;
+          activePeer = remoteId;
+          $("connStatus").textContent = "channel open with " + remoteId;
+          $("msg").disabled = false;
+          $("sendBtn").disabled = false;
+          log("sys", "[channel open with " + remoteId + "]");
+        };
+        dc.onmessage = (ev) => log("them", remoteId + ": " + ev.data);
+        dc.onclose = () => log("sys", "[channel closed: " + remoteId + "]");
+      }
+
+      $("connectBtn").onclick = async () => {
+        const id = $("myId").value.trim();
+        if (!id) return alert("enter a local id");
+
+        // server base = current host (served by the Go signaling server)
+        const scheme = location.protocol === "https:" ? "wss:" : "ws:";
+        const server = scheme + "//" + location.host;
+
+        client = new GoWebRTCClient(id, { server });
+        client.onDataChannel = (remoteId, dc) => {
+          log("sys", "[incoming connection from " + remoteId + "]");
+          wireChannel(remoteId, dc);
+        };
+        client.onStateChange = (remoteId, state) => {
+          log("sys", "[" + remoteId + " state: " + state + "]");
+        };
+        client.onError = (e) => log("sys", "[error] " + (e.message || e));
+
+        try {
+          await client.connect();
+          $("sigStatus").textContent = "connected as " + id;
+          $("dialBtn").disabled = false;
+          log("sys", "[signaling connected as " + id + "]");
+        } catch (e) {
+          $("sigStatus").textContent = "failed";
+          log("sys", "[signaling failed]");
+        }
+      };
+
+      $("dialBtn").onclick = async () => {
+        const peer = $("peerId").value.trim();
+        if (!peer) return alert("enter a peer id");
+        log("sys", "[dialing " + peer + "...]");
+        const dc = await client.dial(peer, "chat");
+        wireChannel(peer, dc);
+      };
+
+      function send() {
+        const text = $("msg").value;
+        if (!text || !activeDc || activeDc.readyState !== "open") return;
+        activeDc.send(text);
+        log("me", "me: " + text);
+        $("msg").value = "";
+      }
+      $("sendBtn").onclick = send;
+      $("msg").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") send();
+      });
+    </script>
+  </body>
+</html>

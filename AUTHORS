@@ -1,0 +1,16 @@
+# Authors
+
+gowebrtc is written and maintained by the gowebrtc Authors.
+
+This file lists copyright holders. Contributors are credited via the git
+history. To add yourself, include the change in your first contribution.
+
+The gowebrtc Authors:
+
+- The gowebrtc project contributors
+
+## Acknowledgements
+
+- API design inspired by [libdatachannel](https://github.com/paullouisageneau/libdatachannel)
+  by Paul-Louis Ageneau (MPL-2.0).
+- Underlying WebRTC stack provided by the [pion](https://github.com/pion) project (MIT).

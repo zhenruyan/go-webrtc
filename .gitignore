@@ -1,0 +1,26 @@
+# Binaries
+/bin/
+*.exe
+*.test
+*.out
+
+# Build artifacts
+/dist/
+gowebrtc-signaling-server
+gowebrtc-p2p
+
+# Coverage
+*.cover
+coverage.txt
+coverage.html
+profile.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
