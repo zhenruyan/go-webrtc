@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions & Discussions
-    url: https://github.com/free/gowebrtc/discussions
+    url: https://github.com/zhenruyan/go-webrtc/discussions
     about: Ask questions and discuss usage here.
   - name: Security vulnerability
-    url: https://github.com/free/gowebrtc/security/advisories/new
+    url: https://github.com/zhenruyan/go-webrtc/security/advisories/new
     about: Report security issues privately (see SECURITY.md).

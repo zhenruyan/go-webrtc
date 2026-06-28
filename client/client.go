@@ -18,8 +18,8 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"github.com/free/gowebrtc/rtc"
-	"github.com/free/gowebrtc/signaling"
+	"github.com/zhenruyan/go-webrtc/rtc"
+	"github.com/zhenruyan/go-webrtc/signaling"
 )
 
 // Client connects to a signaling server and manages PeerConnections to remote

@@ -12,7 +12,7 @@
 // destination peer ID. The server simply relays messages to the target peer.
 package signaling
 
-import "github.com/free/gowebrtc/rtc"
+import "github.com/zhenruyan/go-webrtc/rtc"
 
 // Type enumerates signaling message kinds.
 type Type string

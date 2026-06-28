@@ -1,8 +1,8 @@
 # gowebrtc
 
-[![CI](https://github.com/free/gowebrtc/actions/workflows/ci.yml/badge.svg)](https://github.com/free/gowebrtc/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/free/gowebrtc.svg)](https://pkg.go.dev/github.com/free/gowebrtc)
-[![Go Report Card](https://goreportcard.com/badge/github.com/free/gowebrtc)](https://goreportcard.com/report/github.com/free/gowebrtc)
+[![CI](https://github.com/zhenruyan/go-webrtc/actions/workflows/ci.yml/badge.svg)](https://github.com/zhenruyan/go-webrtc/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/zhenruyan/go-webrtc.svg)](https://pkg.go.dev/github.com/zhenruyan/go-webrtc)
+[![Go Report Card](https://goreportcard.com/badge/github.com/zhenruyan/go-webrtc)](https://goreportcard.com/report/github.com/zhenruyan/go-webrtc)
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](https://www.mozilla.org/en-US/MPL/2.0/)
 [![Pure Go](https://img.shields.io/badge/pure-Go-00ADD8.svg)](https://go.dev)
 

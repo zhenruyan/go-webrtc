@@ -11,7 +11,7 @@ participating you are expected to uphold it.
 ## Getting started
 
 ```bash
-git clone https://github.com/free/gowebrtc
+git clone https://github.com/zhenruyan/go-webrtc
 cd gowebrtc
 go test ./...
 ```

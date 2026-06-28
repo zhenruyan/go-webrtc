@@ -29,8 +29,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/free/gowebrtc/client"
-	"github.com/free/gowebrtc/rtc"
+	"github.com/zhenruyan/go-webrtc/client"
+	"github.com/zhenruyan/go-webrtc/rtc"
 )
 
 func main() {

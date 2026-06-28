@@ -17,7 +17,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/free/gowebrtc/signaling"
+	"github.com/zhenruyan/go-webrtc/signaling"
 )
 
 func main() {

@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/free/gowebrtc/rtc"
-	"github.com/free/gowebrtc/signaling"
+	"github.com/zhenruyan/go-webrtc/rtc"
+	"github.com/zhenruyan/go-webrtc/signaling"
 )
 
 // TestClientSDKEndToEnd spins up an in-process signaling server and verifies

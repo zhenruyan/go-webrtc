@@ -18,7 +18,7 @@ linters:
 
 linters-settings:
   goimports:
-    local-prefixes: github.com/free/gowebrtc
+    local-prefixes: github.com/zhenruyan/go-webrtc
   revive:
     rules:
       - name: exported

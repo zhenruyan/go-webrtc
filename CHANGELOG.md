@@ -27,4 +27,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Serialise WebSocket writes in the client SDK to avoid a data race when local
   descriptions and ICE candidates are sent concurrently (found via `go test -race`).
 
-[Unreleased]: https://github.com/free/gowebrtc/commits/main
+[Unreleased]: https://github.com/zhenruyan/go-webrtc/commits/main

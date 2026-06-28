@@ -1,4 +1,4 @@
-module github.com/free/gowebrtc
+module github.com/zhenruyan/go-webrtc
 
 go 1.24.0
 
